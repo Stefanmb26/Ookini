@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOKINI · おおきに — Café de Especialidad | Medellín · Cali · Bogotá</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Shippori Mincho & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: {
+                            light: '#CBE3CC',
+                            DEFAULT: '#B8D8BA',
+                            deep: '#9AC29E',
+                            forest: '#3A5A40'
+                        },
+                        beige: {
+                            cream: '#FAF3E3',
+                            DEFAULT: '#F5E6CA',
+                            warm: '#EDD5AE',
+                            sand: '#E3C393'
+                        },
+                        ink: {
+                            DEFAULT: '#242924',
+                            soft: '#464E46',
+                            muted: '#687368'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Shippori Mincho"', 'Georgia', 'serif'],
+                        jp: ['"Shippori Mincho"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF3E3;
+            color: #242924;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', 'Shippori Mincho', Georgia, serif;
+        }
+        .glass-header {
+            background: rgba(250, 243, 227, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .ma-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .ma-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px -14px rgba(36, 41, 36, 0.12);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.4s ease-out forwards;
+        }
+        /* Estilo minimalista para barras de progreso */
+        .progress-smooth {
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-mint-deep selection:text-ink">
+
+    <!-- =================================================================
+         1. NAVEGACIÓN SUPERIOR (Sticky Header)
+    ================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-header border-b border-ink/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Identidad Ookini -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-mint border border-ink/15 flex items-center justify-center font-jp text-lg font-semibold text-ink group-hover:bg-ink group-hover:text-beige-cream transition-colors">
+                        大
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-serif text-2xl font-bold tracking-[0.14em] text-ink leading-none">OOKINI</span>
+                            <span class="font-jp text-xs text-ink-soft tracking-widest">おおきに</span>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-ink-muted block mt-1">Medellín · Cali · Bogotá</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Suave (Desktop) -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-ink/80">
+                    <a href="#origen" class="hover:text-mint-forest transition-colors">Origen</a>
+                    <a href="#granos" class="hover:text-mint-forest transition-colors">Granos</a>
+                    <a href="#metodos" class="hover:text-mint-forest transition-colors">Métodos & Reservas</a>
+                    <a href="#cata-postres" class="hover:text-mint-forest transition-colors">Cata & Postres</a>
+                    <a href="#sedes" class="hover:text-mint-forest transition-colors">Sedes</a>
+                </nav>
+
+                <!-- CTAs Principales + Carrito -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <a href="#sedes" class="hidden md:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold border border-ink/25 bg-beige/70 text-ink hover:bg-beige-warm transition-colors">
+                        Visitar Sedes
+                    </a>
+                    <a href="#granos" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold bg-mint-deep text-ink border border-ink/15 hover:bg-ink hover:text-beige-cream transition-colors shadow-xs">
+                        Comprar Café en Grano
+                    </a>
+
+                    <!-- Botón Carrito -->
+                    <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-ink text-beige-cream text-xs font-medium hover:bg-mint-forest transition-colors shadow-sm" aria-label="Abrir bolsa de café">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-mint-light"></i>
+                        <span id="cart-count" class="bg-mint text-ink text-[11px] font-bold px-1.5 py-0.2 rounded-full min-w-[20px] text-center">0</span>
+                    </button>
+
+                    <!-- Menú Móvil -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-ink hover:bg-beige transition-colors" aria-label="Menú">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-beige-cream border-b border-ink/10 px-6 py-5 space-y-3.5">
+            <a href="#origen" onclick="toggleMobileMenu()" class="block text-sm font-medium text-ink hover:text-mint-forest">Origen · Altas Montañas de Huila</a>
+            <a href="#granos" onclick="toggleMobileMenu()" class="block text-sm font-medium text-ink hover:text-mint-forest">Tienda de Café en Grano</a>
+            <a href="#metodos" onclick="toggleMobileMenu()" class="block text-sm font-medium text-ink hover:text-mint-forest">Métodos & Reservas</a>
+            <a href="#cata-postres" onclick="toggleMobileMenu()" class="block text-sm font-medium text-ink hover:text-mint-forest">Cata de los Jueves & Postres</a>
+            <a href="#sedes" onclick="toggleMobileMenu()" class="block text-sm font-medium text-ink hover:text-mint-forest">Nuestras 3 Sedes</a>
+            <div class="pt-3 border-t border-ink/10 flex flex-wrap gap-2">
+                <a href="#granos" onclick="toggleMobileMenu()" class="flex-1 text-center py-2.5 rounded-full bg-mint-deep text-ink text-xs font-semibold">Comprar Grano</a>
+                <a href="#sedes" onclick="toggleMobileMenu()" class="flex-1 text-center py-2.5 rounded-full bg-beige border border-ink/20 text-ink text-xs font-semibold">Visitar Sedes</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================
+         2. HERO SECTION (Acciones Principales)
+    ================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-beige-cream via-beige/60 to-beige-cream">
+        <!-- Geometría minimalista japonesa (Ma) -->
+        <div class="absolute top-24 right-0 -z-10 w-80 h-80 sm:w-[460px] sm:h-[460px] rounded-full bg-mint-light/50 blur-3xl"></div>
+        <div class="absolute bottom-10 left-0 -z-10 w-72 h-72 rounded-full bg-beige-warm/70 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                <!-- Columna Editorial -->
+                <div class="lg:col-span-6 space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-mint-light/80 border border-ink/15 text-xs font-semibold tracking-[0.18em] uppercase text-ink">
+                        <span class="font-jp">おおきに · OOKINI</span>
+                        <span class="w-1 h-1 rounded-full bg-ink"></span>
+                        <span>Colombia</span>
+                    </div>
+
+                    <h1 class="text-5xl sm:text-6xl lg:text-[66px] font-serif font-semibold text-ink leading-[1.06] tracking-tight">
+                        Gratitud en cada grano. <span class="italic font-normal text-mint-forest">Precisión</span> en cada ritual.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-ink-soft font-normal leading-relaxed max-w-xl">
+                        Unimos la riqueza ecológica de las altas montañas del <strong>Huila</strong> con la serenidad minimalista japonesa. Tostamos micro-lotes sostenibles para que los disfrutes en casa o en nuestras barras de <strong>Medellín, Cali y Bogotá</strong>.
+                    </p>
+
+                    <!-- Dos Llamadas a la Acción Principales -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="#granos" class="px-7 py-4 rounded-full bg-ink text-beige-cream text-sm font-semibold hover:bg-mint-forest transition-all shadow-md flex items-center justify-center gap-2.5">
+                            <i data-lucide="package" class="w-4 h-4 text-mint"></i>
+                            <span>Comprar Café en Grano</span>
+                        </a>
+                        <a href="#sedes" class="px-7 py-4 rounded-full bg-mint text-ink border border-ink/20 text-sm font-semibold hover:bg-mint-deep transition-all flex items-center justify-center gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Visitar Nuestro Local</span>
+                        </a>
+                    </div>
+
+                    <!-- Insignias de valor -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-ink/15 max-w-lg">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-ink">+1.850 m</p>
+                            <p class="text-xs text-ink-muted mt-0.5">Altas Montañas Huila</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-ink">50 Tazas</p>
+                            <p class="text-xs text-ink-muted mt-0.5">Cupo diario de barra</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-ink">3 Sedes</p>
+                            <p class="text-xs text-ink-muted mt-0.5">Medellín · Cali · Bogotá</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Visual -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-[2rem] overflow-hidden border border-ink/15 shadow-xl bg-beige aspect-[4/4.3]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" 
+                            onerror="this.src='https://placehold.co/900x950/F5E6CA/242924?text=OOKINI+Huila+Specialty+Coffee'"
+                            alt="Preparación artesanal de café de especialidad Ookini" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"></div>
+
+                        <!-- Tarjeta Flotante Destacada -->
+                        <div class="absolute bottom-5 left-5 right-5 sm:left-6 sm:right-6 bg-beige-cream/95 backdrop-blur-md p-5 rounded-2xl border border-ink/15 shadow-lg">
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-mint flex items-center justify-center text-ink shrink-0 border border-ink/10">
+                                        <i data-lucide="sprout" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-[0.2em] text-mint-forest font-bold">Origen Directo · Sostenible</span>
+                                        <h2 class="font-serif text-xl font-bold text-ink leading-snug">Micro-lotes de Alta Montaña · Huila</h2>
+                                        <p class="text-xs text-ink-soft">Cultivo bajo sombra nativa · Tueste fresco semanal</p>
+                                    </div>
+                                </div>
+                                <a href="#granos" class="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full bg-beige border border-ink/20 text-ink hover:bg-mint transition-colors">
+                                    Ver Cosecha →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         3. ORIGEN Y SOSTENIBILIDAD (Altas Montañas de Huila)
+    ================================================================== -->
+    <section id="origen" class="py-20 lg:py-28 bg-beige border-y border-ink/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Imagen Origen Huila -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative rounded-[2rem] overflow-hidden border border-ink/15 shadow-lg aspect-[4/4.4] bg-mint-light/40">
+                        <img 
+                            src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=950&q=80" 
+                            onerror="this.src='https://placehold.co/800x880/B8D8BA/242924?text=Altas+Montanas+de+Huila'"
+                            alt="Cafetales de montaña bajo sombra en el Huila, Colombia" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4 bg-beige-cream/95 backdrop-blur-xs px-4 py-1.5 rounded-full border border-ink/15 text-xs font-semibold text-ink">
+                            San Agustín & Palestina · Huila
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narrativa de Origen y Sostenibilidad -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-mint-forest font-bold">
+                        <span class="font-jp">山と感謝</span>
+                        <span>·</span>
+                        <span>Origen & Sostenibilidad</span>
+                    </div>
+
+                    <h2 class="text-4xl sm:text-5xl font-serif font-semibold text-ink leading-tight">
+                        Nacido en las altas montañas del Huila, honrado con respeto ecológico.
+                    </h2>
+
+                    <p class="text-ink-soft leading-relaxed text-base sm:text-lg">
+                        En japonés, <strong>Ookini (おおきに)</strong> significa <em>"muchas gracias"</em>. Esa gratitud comienza a más de <strong>1.850 metros sobre el nivel del mar</strong> en las cordilleras volcánicas del Huila, donde el clima fresco de montaña madura lentamente cada cereza de café, concentrando azúcares complejos y notas florales únicas.
+                    </p>
+
+                    <p class="text-ink-soft leading-relaxed text-sm sm:text-base">
+                        Trabajamos exclusivamente con <strong>pequeños lotes (micro-lotes)</strong> de familias caficultoras que protegen la biodiversidad local: nuestros cafetales crecen bajo sombra de árboles nativos, preservan nacimientos de agua pura de páramo y se cosechan selectivamente a mano grano por grano, asegurando trazabilidad total y comercio justo directo.
+                    </p>
+
+                    <!-- 4 Pilares Técnicos y Ecológicos -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="bg-beige-cream p-5 rounded-2xl border border-ink/12 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center text-ink shrink-0">
+                                <i data-lucide="mountain" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-ink">1.850 – 2.100 m.s.n.m.</h3>
+                                <p class="text-xs text-ink-soft mt-1 leading-relaxed">Suelos volcánicos ricos en minerales y amplitud térmica ideal para acidez limpia y dulzor prolongado.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-beige-cream p-5 rounded-2xl border border-ink/12 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center text-ink shrink-0">
+                                <i data-lucide="trees" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-ink">Cultivo Bajo Sombra</h3>
+                                <p class="text-xs text-ink-soft mt-1 leading-relaxed">Policultivos ecológicos que protegen aves migratorias, enriquecen el suelo sin agroquímicos y conservan el agua.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-beige-cream p-5 rounded-2xl border border-ink/12 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center text-ink shrink-0">
+                                <i data-lucide="hand" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-ink">Micro-lotes Selectivos</h3>
+                                <p class="text-xs text-ink-soft mt-1 leading-relaxed">Recolección manual exclusiva de cerezas en su punto óptimo de maduración con trazabilidad por finca.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-beige-cream p-5 rounded-2xl border border-ink/12 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center text-ink shrink-0">
+                                <i data-lucide="flame" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-ink">Tueste Artesanal</h3>
+                                <p class="text-xs text-ink-soft mt-1 leading-relaxed">Perfiles de tueste ligero a medio diseñados para respetar la identidad botánica de cada variedad.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         4. TIENDA DE CAFÉ EN GRANO (Acción Principal #1)
+    ================================================================== -->
+    <section id="granos" class="py-20 lg:py-28 bg-beige-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Cabecera -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-mint-light text-ink text-xs font-bold uppercase tracking-[0.2em] border border-ink/10">
+                        Tienda Oficial · Micro-lotes de Huila
+                    </span>
+                    <h2 class="text-4xl sm:text-5xl font-serif font-semibold text-ink">Lleva Ookini a tu ritual diario</h2>
+                    <p class="text-ink-soft text-sm sm:text-base">
+                        Selecciona tu micro-lote de altura, elige el tamaño de bolsa y el tipo de molienda recién hecha antes del envío o recogida en sede.
+                    </p>
+                </div>
+
+                <button onclick="toggleCart()" class="self-start md:self-auto inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-beige border border-ink/20 text-ink text-xs font-bold uppercase tracking-wider hover:bg-mint transition-colors">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>Ver Bolsa de Compra (<span id="shop-cart-counter">0</span>)</span>
+                </button>
+            </div>
+
+            <!-- Grid de Cafés en Grano -->
+            <div id="beans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Renderizado por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         5. MÉTODOS DE EXTRACCIÓN Y SISTEMA DE RESERVAS
+    ================================================================== -->
+    <section id="metodos" class="py-20 lg:py-28 bg-mint-light/55 border-y border-ink/12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Título de Sección -->
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-beige-cream text-ink text-xs font-bold uppercase tracking-[0.2em] border border-ink/15">
+                    Barra de Filtrados · Precisión Ritual
+                </span>
+                <h2 class="text-4xl sm:text-5xl font-serif font-semibold text-ink">Métodos de Extracción</h2>
+                <p class="text-ink-soft text-sm sm:text-base">
+                    Preparamos nuestros métodos de autor bajo reserva previa para garantizar calma, temperatura exacta y dedicación exclusiva por taza (máximo <strong>50 tazas al día</strong> en total y <strong>2 tazas por persona</strong>).
+                </p>
+            </div>
+
+            <!-- BLOQUE A: 3 Métodos de Autor con Reserva Previa -->
+            <div class="mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ink"></span>
+                        <span>Métodos de Autor con Reserva Previa</span>
+                    </h3>
+                    <span class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-beige border border-ink/15 text-ink">
+                        Cupo global: 50 tazas/día · Máx. 2 tazas por persona
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Método 1: V60 -->
+                    <div class="bg-beige-cream rounded-3xl p-7 border border-ink/15 ma-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-mint text-ink text-[11px] font-bold uppercase tracking-wider">Reserva Previa</span>
+                                <span class="font-serif text-3xl font-bold text-ink">$5 <span class="text-xs font-sans font-normal text-ink-muted">USD</span></span>
+                            </div>
+                            <h4 class="font-serif text-3xl font-bold text-ink mb-2">Hario V60</h4>
+                            <p class="text-xs font-semibold text-mint-forest uppercase tracking-wider mb-3">Claridad Floral · Acidez Brillante</p>
+                            <p class="text-sm text-ink-soft leading-relaxed mb-6">
+                                Vertido manual en espiral sobre cono de cerámica japonesa. Resalta las notas florales de jazmín, cítricos dulces y una sedosidad cristalina en boca.
+                            </p>
+                        </div>
+                        <button onclick="preselectMethod('Hario V60')" class="w-full py-3 rounded-full bg-beige border border-ink/20 text-ink text-xs font-bold uppercase tracking-wider hover:bg-ink hover:text-beige-cream transition-colors">
+                            Seleccionar Hario V60
+                        </button>
+                    </div>
+
+                    <!-- Método 2: Kyoto Drip -->
+                    <div class="bg-beige-cream rounded-3xl p-7 border border-ink/15 ma-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-mint text-ink text-[11px] font-bold uppercase tracking-wider">Reserva Previa</span>
+                                <span class="font-serif text-3xl font-bold text-ink">$7 <span class="text-xs font-sans font-normal text-ink-muted">USD</span></span>
+                            </div>
+                            <h4 class="font-serif text-3xl font-bold text-ink mb-2">Kyoto Drip</h4>
+                            <p class="text-xs font-semibold text-mint-forest uppercase tracking-wider mb-3">Goteo en Frío · 12 Horas</p>
+                            <p class="text-sm text-ink-soft leading-relaxed mb-6">
+                                Torre de cristal japonesa con extracción gota a gota en agua helada. Produce una bebida licorosa, profundamente dulce, con notas a cacao y cero amargor.
+                            </p>
+                        </div>
+                        <button onclick="preselectMethod('Kyoto Drip')" class="w-full py-3 rounded-full bg-beige border border-ink/20 text-ink text-xs font-bold uppercase tracking-wider hover:bg-ink hover:text-beige-cream transition-colors">
+                            Seleccionar Kyoto Drip
+                        </button>
+                    </div>
+
+                    <!-- Método 3: Sifón Japonés -->
+                    <div class="bg-beige-cream rounded-3xl p-7 border border-ink/15 ma-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-mint text-ink text-[11px] font-bold uppercase tracking-wider">Reserva Previa</span>
+                                <span class="font-serif text-3xl font-bold text-ink">$8 <span class="text-xs font-sans font-normal text-ink-muted">USD</span></span>
+                            </div>
+                            <h4 class="font-serif text-3xl font-bold text-ink mb-2">Sifón Japonés</h4>
+                            <p class="text-xs font-semibold text-mint-forest uppercase tracking-wider mb-3">Vacío & Vapor · Cuerpo Aromático</p>
+                            <p class="text-sm text-ink-soft leading-relaxed mb-6">
+                                Ritual visual por presión de vapor e inmersión total en esferas de vidrio. Extrae aceites aromáticos delicados con un cuerpo limpio, envolvente y complejo.
+                            </p>
+                        </div>
+                        <button onclick="preselectMethod('Sifón Japonés')" class="w-full py-3 rounded-full bg-beige border border-ink/20 text-ink text-xs font-bold uppercase tracking-wider hover:bg-ink hover:text-beige-cream transition-colors">
+                            Seleccionar Sifón Japonés
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE B: Método Tradicional Walk-in (Prensa Francesa) -->
+            <div class="bg-beige rounded-3xl p-6 sm:p-8 border border-ink/15 mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-beige-cream border border-ink/15 flex items-center justify-center text-ink shrink-0">
+                        <i data-lucide="coffee" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3 py-0.5 rounded-full bg-beige-warm text-ink text-[11px] font-bold uppercase tracking-wider border border-ink/10">
+                                Método Tradicional · Walk-in Sin Reserva
+                            </span>
+                            <span class="text-xs text-ink-soft font-medium">Disponible en barra hasta el cierre</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Prensa Francesa</h3>
+                        <p class="text-sm text-ink-soft mt-0.5">
+                            Inmersión clásica de cuerpo robusto, textura aterciopelada y dulzor acaramelado. Pídela directamente en cualquiera de nuestras 3 sedes sin reserva previa.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 self-end md:self-center shrink-0">
+                    <div class="text-right">
+                        <span class="font-serif text-3xl sm:text-4xl font-bold text-ink">$3 <span class="text-xs font-sans font-normal text-ink-muted">USD / taza</span></span>
+                        <span class="block text-[11px] text-mint-forest font-semibold">Entrada libre · Walk-in</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORMULARIO INTERACTIVO DE RESERVA DE MÉTODOS -->
+            <div id="reserva-metodos-box" class="bg-beige-cream rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-ink/15 shadow-lg">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Panel Izquierdo: Control de Cupos en Vivo -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.22em] text-mint-forest font-bold">Disponibilidad Diaria</span>
+                            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">Reserva tu taza de autor</h3>
+                            <p class="text-sm text-ink-soft mt-2 leading-relaxed">
+                                Para honrar cada extracción, preparamos únicamente <strong>50 tazas al día</strong> en total entre V60, Kyoto Drip y Sifón Japonés.
+                            </p>
+                        </div>
+
+                        <!-- Medidor Dinámico de Tazas Disponibles -->
+                        <div class="bg-beige p-5 rounded-2xl border border-ink/15 space-y-3">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ink">Tazas disponibles hoy</span>
+                                <span class="font-serif text-3xl font-bold text-ink">
+                                    <span id="daily-cups-remaining">50</span> <span class="text-base font-normal text-ink-muted">/ 50</span>
+                                </span>
+                            </div>
+                            <div class="w-full h-2.5 bg-beige-cream rounded-full overflow-hidden border border-ink/10">
+                                <div id="daily-cups-bar" class="h-full bg-mint-forest progress-smooth" style="width: 100%;"></div>
+                            </div>
+                            <p class="text-xs text-ink-soft flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-mint-forest shrink-0"></i>
+                                <span>Límite estricto: <strong>máximo 2 tazas por persona</strong>.</span>
+                            </p>
+                        </div>
+
+                        <!-- Resumen de Tarifas -->
+                        <div class="space-y-2 text-xs text-ink-soft border-t border-ink/10 pt-4">
+                            <div class="flex justify-between"><span>· Hario V60 (Reserva previa)</span><strong class="text-ink">$5 USD</strong></div>
+                            <div class="flex justify-between"><span>· Kyoto Drip 12h (Reserva previa)</span><strong class="text-ink">$7 USD</strong></div>
+                            <div class="flex justify-between"><span>· Sifón Japonés (Reserva previa)</span><strong class="text-ink">$8 USD</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Derecho: Formulario -->
+                    <div class="lg:col-span-7">
+                        <form id="method-booking-form" onsubmit="handleMethodBooking(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="mb-name" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Tu Nombre</label>
+                                    <input type="text" id="mb-name" required placeholder="Ej. Camila Restrepo" class="w-full px-4 py-3 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                                </div>
+                                <div>
+                                    <label for="mb-branch" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Sede en Colombia</label>
+                                    <select id="mb-branch" class="w-full px-4 py-3 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                                        <option value="Medellín (El Poblado)">Medellín · El Poblado</option>
+                                        <option value="Cali (Granada)">Cali · Granada</option>
+                                        <option value="Bogotá (Chapinero Alto)">Bogotá · Chapinero Alto</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="mb-date" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Fecha</label>
+                                    <input type="date" id="mb-date" required class="w-full px-4 py-3 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                                </div>
+                                <div>
+                                    <label for="mb-time" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Hora de Reserva</label>
+                                    <select id="mb-time" class="w-full px-4 py-3 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                                        <option value="09:00 AM">09:00 AM</option>
+                                        <option value="10:30 AM">10:30 AM</option>
+                                        <option value="12:00 PM">12:00 PM</option>
+                                        <option value="03:00 PM" selected>03:00 PM</option>
+                                        <option value="04:30 PM">04:30 PM</option>
+                                        <option value="06:00 PM">06:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="mb-method" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Método de Autor</label>
+                                    <select id="mb-method" onchange="updateMethodTotal()" class="w-full px-4 py-3 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                                        <option value="Hario V60" data-price="5">Hario V60 — $5 USD</option>
+                                        <option value="Kyoto Drip" data-price="7">Kyoto Drip — $7 USD</option>
+                                        <option value="Sifón Japonés" data-price="8">Sifón Japonés — $8 USD</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="mb-cups" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">Cantidad (Máx. 2 por persona)</label>
+                                    <select id="mb-cups" onchange="updateMethodTotal()" class="w-full px-4 py-3 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                                        <option value="1">1 taza</option>
+                                        <option value="2">2 tazas (Límite máximo)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Barra de Total y Botón Confirmar -->
+                            <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-ink/10">
+                                <div>
+                                    <span class="text-xs text-ink-muted block">Total estimado en barra</span>
+                                    <span id="mb-total-price" class="font-serif text-3xl font-bold text-ink">$5.00 USD</span>
+                                </div>
+                                <button type="submit" id="mb-submit-btn" class="px-7 py-3.5 rounded-full bg-ink text-beige-cream text-sm font-semibold hover:bg-mint-forest transition-colors shadow-md flex items-center justify-center gap-2">
+                                    <span>Confirmar Reserva de Método</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Mensaje de Error o Confirmación -->
+                        <div id="mb-feedback" class="hidden mt-5 p-4 rounded-2xl border animate-fade-up"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         6. CATA SEMANAL DE LOS JUEVES Y MENÚ DE POSTRES
+    ================================================================== -->
+    <section id="cata-postres" class="py-20 lg:py-28 bg-beige-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            
+            <!-- PARTE A: Cata Semanal de los Jueves -->
+            <div class="bg-beige rounded-[2rem] p-7 sm:p-10 lg:p-12 border border-ink/15 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-mint text-ink text-xs font-bold uppercase tracking-[0.18em]">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            <span>Todos los Jueves · Cupo Limitado</span>
+                        </div>
+
+                        <h2 class="text-4xl sm:text-5xl font-serif font-semibold text-ink leading-tight">
+                            Cata Semanal de los Jueves
+                        </h2>
+
+                        <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+                            Una sesión íntima de calibración sensorial guiada por nuestros tostadores. Probamos 4 micro-lotes experimentales del Huila en mesa de <em>cupping</em>, explorando aromas, procesos de fermentación y perfiles de tueste.
+                        </p>
+
+                        <div class="flex flex-wrap gap-6 pt-2">
+                            <div class="bg-beige-cream px-5 py-3 rounded-2xl border border-ink/10">
+                                <span class="text-[11px] uppercase tracking-wider text-ink-muted block">Valor por persona</span>
+                                <span class="font-serif text-3xl font-bold text-ink">$25 <span class="text-xs font-sans font-normal">USD</span></span>
+                            </div>
+                            <div class="bg-beige-cream px-5 py-3 rounded-2xl border border-ink/10">
+                                <span class="text-[11px] uppercase tracking-wider text-ink-muted block">Cupos disponibles este jueves</span>
+                                <span class="font-serif text-3xl font-bold text-mint-forest"><span id="tasting-spots-left">8</span> <span class="text-base font-normal text-ink">/ 8 personas</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini-formulario de Reserva de Cata -->
+                    <div class="lg:col-span-5 bg-beige-cream p-6 sm:p-7 rounded-3xl border border-ink/15">
+                        <h3 class="font-serif text-2xl font-bold text-ink mb-4">Aparta tu lugar este jueves</h3>
+                        <form id="tasting-form" onsubmit="handleTastingBooking(event)" class="space-y-4">
+                            <div>
+                                <label for="tf-name" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1">Nombre completo</label>
+                                <input type="text" id="tf-name" required placeholder="Tu nombre" class="w-full px-4 py-2.5 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="tf-branch" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1">Sede</label>
+                                    <select id="tf-branch" class="w-full px-3.5 py-2.5 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                                        <option value="Medellín">Medellín</option>
+                                        <option value="Cali">Cali</option>
+                                        <option value="Bogotá">Bogotá</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="tf-guests" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1">Personas</label>
+                                    <select id="tf-guests" onchange="updateTastingTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-beige/60 border border-ink/20 text-sm text-ink focus:outline-none focus:border-ink">
+                                        <option value="1">1 persona ($25)</option>
+                                        <option value="2">2 personas ($50)</option>
+                                        <option value="3">3 personas ($75)</option>
+                                        <option value="4">4 personas ($100)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" id="tf-submit-btn" class="w-full py-3 rounded-full bg-mint-deep text-ink border border-ink/20 text-xs font-bold uppercase tracking-wider hover:bg-ink hover:text-beige-cream transition-colors">
+                                Reservar Cata ($25 USD / persona)
+                            </button>
+                        </form>
+                        <div id="tf-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs animate-fade-up"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTE B: Menú de 3 Postres Artesanales -->
+            <div>
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+                    <span class="text-xs uppercase tracking-[0.24em] text-mint-forest font-bold">Repostería de Obrador</span>
+                    <h2 class="text-4xl sm:text-5xl font-serif font-semibold text-ink">Maridaje Dulce</h2>
+                    <p class="text-ink-soft text-sm sm:text-base">
+                        Tres creaciones horneadas cada mañana para equilibrar la acidez y dulzor de nuestros cafés del Huila.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <!-- Postre 1: Tarta Vasca -->
+                    <div class="bg-beige rounded-3xl overflow-hidden border border-ink/15 ma-card flex flex-col">
+                        <div class="aspect-[16/10] bg-beige-warm overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/600x380/EDD5AE/242924?text=Tarta+Vasca'"
+                                alt="Tarta Vasca artesanal" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-baseline gap-2 mb-2">
+                                    <h3 class="font-serif text-2xl font-bold text-ink">Tarta Vasca</h3>
+                                    <span class="font-serif text-2xl font-bold text-ink">$5.50 <span class="text-xs font-sans font-normal text-ink-muted">USD</span></span>
+                                </div>
+                                <p class="text-sm text-ink-soft leading-relaxed">
+                                    Horneada a alta temperatura para lograr una corteza tostada y acaramelada con un corazón extraordinariamente cremoso y fundente. Ideal junto a un Hario V60.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-ink/10 text-[11px] font-semibold uppercase tracking-wider text-mint-forest">
+                                Maridaje sugerido: Hario V60 · Pink Bourbon
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Postre 2: Pastel de Zanahoria -->
+                    <div class="bg-beige rounded-3xl overflow-hidden border border-ink/15 ma-card flex flex-col">
+                        <div class="aspect-[16/10] bg-beige-warm overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1622926421334-6829deee4b4b?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/600x380/EDD5AE/242924?text=Pastel+de+Zanahoria'"
+                                alt="Pastel de Zanahoria especiado" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-baseline gap-2 mb-2">
+                                    <h3 class="font-serif text-2xl font-bold text-ink">Pastel de Zanahoria</h3>
+                                    <span class="font-serif text-2xl font-bold text-ink">$4.80 <span class="text-xs font-sans font-normal text-ink-muted">USD</span></span>
+                                </div>
+                                <p class="text-sm text-ink-soft leading-relaxed">
+                                    Miga húmeda con zanahoria orgánica rallada, nueces pecanas tostadas, un toque sutil de canela y cardamomo, coronado con glaseado ligero de queso crema.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-ink/10 text-[11px] font-semibold uppercase tracking-wider text-mint-forest">
+                                Maridaje sugerido: Prensa Francesa · Caturra
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Postre 3: Muffin Relleno de Crema de Pistacho -->
+                    <div class="bg-beige rounded-3xl overflow-hidden border border-ink/15 ma-card flex flex-col">
+                        <div class="aspect-[16/10] bg-beige-warm overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/600x380/B8D8BA/242924?text=Muffin+Crema+de+Pistacho'"
+                                alt="Muffin relleno de crema de pistacho" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-baseline gap-2 mb-2">
+                                    <h3 class="font-serif text-2xl font-bold text-ink">Muffin Relleno de Crema de Pistacho</h3>
+                                    <span class="font-serif text-2xl font-bold text-ink">$4.50 <span class="text-xs font-sans font-normal text-ink-muted">USD</span></span>
+                                </div>
+                                <p class="text-sm text-ink-soft leading-relaxed">
+                                    Masa esponjosa de mantequilla avellanada con copete crujiente de pistacho triturado y un generoso interior sedoso de crema pura de pistacho tostado.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-ink/10 text-[11px] font-semibold uppercase tracking-wider text-mint-forest">
+                                Maridaje sugerido: Kyoto Drip o Sifón Japonés
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         7. NUESTRAS 3 SEDES Y HORARIOS (Acción Principal #2)
+    ================================================================== -->
+    <section id="sedes" class="py-20 lg:py-28 bg-beige border-t border-ink/12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Cabecera + Horario Unificado -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+                <div class="space-y-3 max-w-xl">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-mint text-ink text-xs font-bold uppercase tracking-[0.2em]">
+                        Visítanos · Colombia
+                    </span>
+                    <h2 class="text-4xl sm:text-5xl font-serif font-semibold text-ink">Nuestras 3 Sedes</h2>
+                    <p class="text-ink-soft text-sm sm:text-base">
+                        Espacios diseñados bajo la estética japonesa del silencio, madera clara y tonos verde menta para hacer una pausa consciente.
+                    </p>
+                </div>
+
+                <!-- Banner de Horarios Unificados -->
+                <div class="bg-beige-cream px-6 py-5 rounded-3xl border border-ink/15 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-xs">
+                    <div class="w-11 h-11 rounded-2xl bg-mint flex items-center justify-center text-ink shrink-0">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-mint-forest block">Horario en todas las sedes</span>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-5 text-sm text-ink">
+                            <p><strong>Lunes a Viernes:</strong> 8:00 AM – 7:00 PM</p>
+                            <span class="hidden sm:inline text-ink/30">|</span>
+                            <p><strong>Sábados y Domingos:</strong> 8:00 AM – 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjetas de las 3 Sedes con Hipervínculo Directo a Google Maps -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Sede 1: Medellín -->
+                <div class="bg-beige-cream rounded-3xl p-7 border border-ink/15 ma-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-mint-forest">Sede Principal</span>
+                            <span class="font-jp text-sm text-ink-muted">メデジン</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-ink mb-2">Medellín</h3>
+                        <p class="text-sm font-medium text-ink mb-1">El Poblado · Provenza</p>
+                        <p class="text-sm text-ink-soft leading-relaxed mb-6">
+                            Carrera 35 # 8A - 42, Provenza, El Poblado, Medellín, Antioquia. Barra de sifones, jardín interior y tienda de micro-lotes.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-4 border-t border-ink/10">
+                        <div class="text-xs text-ink-muted">
+                            Lun–Vie: 8:00 AM – 7:00 PM · Sáb–Dom: 8:00 AM – 8:00 PM
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Provenza+El+Poblado+Medellin+Colombia" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-ink text-beige-cream text-xs font-bold uppercase tracking-wider hover:bg-mint-forest transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-mint"></i>
+                            <span>Ver ubicación en Google Maps</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sede 2: Cali -->
+                <div class="bg-beige-cream rounded-3xl p-7 border border-ink/15 ma-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-mint-forest">Sede Occidente</span>
+                            <span class="font-jp text-sm text-ink-muted">カリ</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-ink mb-2">Cali</h3>
+                        <p class="text-sm font-medium text-ink mb-1">Barrio Granada · El Peñón</p>
+                        <p class="text-sm text-ink-soft leading-relaxed mb-6">
+                            Avenida 9N # 15N - 28, Barrio Granada, Cali, Valle del Cauca. Terraza arbolada, torres Kyoto Drip y repostería fresca.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-4 border-t border-ink/10">
+                        <div class="text-xs text-ink-muted">
+                            Lun–Vie: 8:00 AM – 7:00 PM · Sáb–Dom: 8:00 AM – 8:00 PM
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Barrio+Granada+Cali+Colombia" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-ink text-beige-cream text-xs font-bold uppercase tracking-wider hover:bg-mint-forest transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-mint"></i>
+                            <span>Ver ubicación en Google Maps</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sede 3: Bogotá -->
+                <div class="bg-beige-cream rounded-3xl p-7 border border-ink/15 ma-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-mint-forest">Sede Capital</span>
+                            <span class="font-jp text-sm text-ink-muted">ボゴタ</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-ink mb-2">Bogotá</h3>
+                        <p class="text-sm font-medium text-ink mb-1">Chapinero Alto · Zona G</p>
+                        <p class="text-sm text-ink-soft leading-relaxed mb-6">
+                            Calle 69A # 5 - 34, Chapinero Alto, Bogotá D.C. Sala de cata de los jueves, barra V60 y laboratorio de tueste.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-4 border-t border-ink/10">
+                        <div class="text-xs text-ink-muted">
+                            Lun–Vie: 8:00 AM – 7:00 PM · Sáb–Dom: 8:00 AM – 8:00 PM
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Chapinero+Alto+Zona+G+Bogota+Colombia" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-ink text-beige-cream text-xs font-bold uppercase tracking-wider hover:bg-mint-forest transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-mint"></i>
+                            <span>Ver ubicación en Google Maps</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         8. FOOTER MINIMALISTA
+    ================================================================== -->
+    <footer class="bg-ink text-beige-cream py-14 border-t border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-beige-cream/15">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-mint text-ink flex items-center justify-center font-jp text-lg font-bold">
+                        大
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-[0.16em] text-beige-cream block leading-none">OOKINI</span>
+                        <span class="text-xs text-mint tracking-widest block mt-1">おおきに · Café de Especialidad del Huila</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-xs uppercase tracking-widest text-beige-cream/75">
+                    <a href="#origen" class="hover:text-mint transition-colors">Origen Huila</a>
+                    <a href="#granos" class="hover:text-mint transition-colors">Café en Grano</a>
+                    <a href="#metodos" class="hover:text-mint transition-colors">Métodos</a>
+                    <a href="#cata-postres" class="hover:text-mint transition-colors">Cata & Postres</a>
+                    <a href="#sedes" class="hover:text-mint transition-colors">Sedes</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-beige-cream/65">
+                <p>Medellín · Cali · Bogotá — Lun–Vie 8:00 AM a 7:00 PM | Sáb–Dom 8:00 AM a 8:00 PM</p>
+                <p class="font-serif italic text-sm text-mint">おおきに — Gracias por honrar el origen.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         CARRITO LATERAL (DRAWER DE CAFÉ EN GRANO)
+    ================================================================== -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-ink/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-beige-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-ink/15">
+        <!-- Header del Drawer -->
+        <div class="p-6 bg-beige border-b border-ink/15 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-mint-forest"></i>
+                <h3 class="font-serif text-2xl font-bold text-ink">Tu Bolsa de Café</h3>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-beige-warm text-ink transition-colors" aria-label="Cerrar carrito">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Selector de Entrega -->
+        <div class="px-6 py-3 bg-mint-light/50 border-b border-ink/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink">Entrega:</span>
+            <div class="flex bg-beige-cream rounded-full p-1 border border-ink/15">
+                <button type="button" onclick="setDeliveryType('Envío Nacional')" id="del-envio" class="px-3 py-1 rounded-full bg-ink text-beige-cream font-semibold transition-all">Envío Nacional</button>
+                <button type="button" onclick="setDeliveryType('Recogida en Sede')" id="del-sede" class="px-3 py-1 rounded-full text-ink-soft font-semibold transition-all">Recogida en Sede</button>
+            </div>
+        </div>
+
+        <!-- Lista de Productos -->
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <div id="cart-empty-state" class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                <div class="w-14 h-14 rounded-2xl bg-beige flex items-center justify-center text-ink-muted">
+                    <i data-lucide="package" class="w-7 h-7"></i>
+                </div>
+                <p class="font-serif text-2xl font-bold text-ink">Tu bolsa está vacía</p>
+                <p class="text-xs text-ink-soft max-w-xs">Explora nuestros micro-lotes del Huila, elige tu presentación y molienda favorita.</p>
+            </div>
+        </div>
+
+        <!-- Footer Subtotal y Checkout -->
+        <div id="cart-summary-footer" class="hidden p-6 bg-beige border-t border-ink/15 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-ink-soft">
+                    <span>Modalidad</span>
+                    <span id="cart-delivery-label" class="font-semibold text-ink">Envío Nacional</span>
+                </div>
+                <div class="flex justify-between font-serif text-2xl font-bold text-ink pt-2 border-t border-ink/10">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal-usd">$0.00 USD</span>
+                </div>
+            </div>
+            <button onclick="completeBeanOrder()" class="w-full py-3.5 rounded-full bg-ink text-beige-cream text-sm font-semibold hover:bg-mint-forest transition-colors shadow-md flex items-center justify-center gap-2">
+                <span>Finalizar Pedido de Grano</span>
+                <i data-lucide="check" class="w-4 h-4 text-mint"></i>
+            </button>
+        </div>
+
+        <!-- Confirmación de Pedido -->
+        <div id="cart-order-success" class="hidden p-8 text-center space-y-4 my-auto">
+            <div class="w-16 h-16 rounded-2xl bg-mint text-ink flex items-center justify-center mx-auto border border-ink/15">
+                <i data-lucide="sparkles" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-serif text-3xl font-bold text-ink">¡Ookini por tu compra!</h4>
+            <p class="text-sm text-ink-soft leading-relaxed">
+                Hemos registrado tu orden <strong id="bean-order-code" class="text-ink">#OOK-402</strong>. Tostaremos y prepararemos tu café del Huila con la molienda elegida.
+            </p>
+            <button onclick="resetCartView()" class="mt-3 px-6 py-2.5 rounded-full bg-beige border border-ink/20 text-xs font-bold uppercase tracking-wider text-ink hover:bg-mint transition-colors">
+                Seguir explorando
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-beige-cream px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4 border border-mint/30">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-mint"></i>
+        <span id="toast-text">Añadido a tu bolsa</span>
+    </div>
+
+    <!-- =================================================================
+         JAVASCRIPT INTERACTIVO COMPLETO
+    ================================================================== -->
+    <script>
+        lucide.createIcons();
+
+        // 1. CATÁLOGO DE CAFÉ EN GRANO (HUILA)
+        const coffeeBeans = [
+            {
+                id: 'pink-bourbon',
+                name: 'Huila Pink Bourbon',
+                altitude: '1.920 m.s.n.m. · Palestina, Huila',
+                process: 'Lavado Sostenible',
+                notes: 'Flor de azahar, mandarina dulce, panela orgánica y final sedoso.',
+                prices: { '340g': 16, '500g': 22 },
+                badge: 'Micro-lote Insignia'
+            },
+            {
+                id: 'geisha-altura',
+                name: 'Geisha de Alta Montaña',
+                altitude: '2.050 m.s.n.m. · San Agustín, Huila',
+                process: 'Honey Ecológico',
+                notes: 'Jazmín silvestre, durazno blanco, bergamota y acidez cristalina.',
+                prices: { '340g': 24, '500g': 33 },
+                badge: 'Cosecha Limitada'
+            },
+            {
+                id: 'caturra-sombra',
+                name: 'Caturra Bajo Sombra',
+                altitude: '1.860 m.s.n.m. · Pitalito, Huila',
+                process: 'Lavado Tradicional',
+                notes: 'Chocolate al 70%, nuez tostada, caramelo suave y cuerpo redondo.',
+                prices: { '340g': 14, '500g': 19 },
+                badge: 'Ideal Espresso & Prensa'
+            }
+        ];
+
+        // Estado del carrito y reservas
+        let beanCart = [];
+        let deliveryType = 'Envío Nacional';
+        let remainingDailyCups = 50;
+        let remainingThursdaySpots = 8;
+
+        // Renderizar tarjetas de café en grano
+        function renderBeansCatalog() {
+            const grid = document.getElementById('beans-grid');
+            grid.innerHTML = coffeeBeans.map(bean => `
+                <div class="bg-beige rounded-3xl p-7 border border-ink/15 ma-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-mint-light text-ink text-[11px] font-bold uppercase tracking-wider border border-ink/10">${bean.badge}</span>
+                            <span id="price-display-${bean.id}" class="font-serif text-3xl font-bold text-ink">$${bean.prices['340g']} <span class="text-xs font-sans font-normal text-ink-muted">USD</span></span>
+                        </div>
+
+                        <h3 class="font-serif text-3xl font-bold text-ink mb-1">${bean.name}</h3>
+                        <p class="text-xs font-semibold text-mint-forest mb-1">${bean.altitude}</p>
+                        <p class="text-[11px] text-ink-muted uppercase tracking-wider mb-4">Proceso: ${bean.process}</p>
+
+                        <p class="text-sm text-ink-soft leading-relaxed mb-6 bg-beige-cream/80 p-3.5 rounded-2xl border border-ink/10">
+                            <strong class="text-ink">Notas de cata:</strong> ${bean.notes}
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">Presentación</label>
+                                <select id="size-${bean.id}" onchange="updateCardPrice('${bean.id}')" class="w-full px-3 py-2 rounded-xl bg-beige-cream border border-ink/15 text-xs font-semibold text-ink focus:outline-none">
+                                    <option value="340g">Bolsa 340g ($${bean.prices['340g']})</option>
+                                    <option value="500g">Bolsa 500g ($${bean.prices['500g']})</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">Molienda</label>
+                                <select id="grind-${bean.id}" class="w-full px-3 py-2 rounded-xl bg-beige-cream border border-ink/15 text-xs font-semibold text-ink focus:outline-none">
+                                    <option value="Grano entero">Grano entero</option>
+                                    <option value="V60">V60</option>
+                                    <option value="Prensa Francesa">Prensa Francesa</option>
+                                    <option value="Espresso">Espresso</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button onclick="addBeanToCart('${bean.id}')" class="w-full py-3.5 rounded-full bg-ink text-beige-cream text-xs font-bold uppercase tracking-wider hover:bg-mint-forest transition-colors flex items-center justify-center gap-2 shadow-xs">
+                            <i data-lucide="plus" class="w-4 h-4 text-mint"></i>
+                            <span>Añadir al carrito</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function updateCardPrice(beanId) {
+            const bean = coffeeBeans.find(b => b.id === beanId);
+            const size = document.getElementById(`size-${beanId}`).value;
+            const priceEl = document.getElementById(`price-display-${beanId}`);
+            priceEl.innerHTML = `$${bean.prices[size]} <span class="text-xs font-sans font-normal text-ink-muted">USD</span>`;
+        }
+
+        // 2. LÓGICA DEL CARRITO DE CAFÉ EN GRANO
+        function addBeanToCart(beanId) {
+            const bean = coffeeBeans.find(b => b.id === beanId);
+            const size = document.getElementById(`size-${beanId}`).value;
+            const grind = document.getElementById(`grind-${beanId}`).value;
+            const unitPrice = bean.prices[size];
+            const key = `${beanId}-${size}-${grind}`;
+
+            const existing = beanCart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                beanCart.push({
+                    key,
+                    name: bean.name,
+                    size,
+                    grind,
+                    unitPrice,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${bean.name} (${size} · ${grind}) añadido`);
+        }
+
+        function changeBeanQty(key, delta) {
+            const idx = beanCart.findIndex(item => item.key === key);
+            if (idx === -1) return;
+            beanCart[idx].qty += delta;
+            if (beanCart[idx].qty <= 0) {
+                beanCart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalUnits = beanCart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-count').textContent = totalUnits;
+            document.getElementById('shop-cart-counter').textContent = totalUnits;
+
+            const list = document.getElementById('cart-items-list');
+            const empty = document.getElementById('cart-empty-state');
+            const footer = document.getElementById('cart-summary-footer');
+            const success = document.getElementById('cart-order-success');
+
+            success.classList.add('hidden');
+
+            if (beanCart.length === 0) {
+                list.innerHTML = '';
+                list.appendChild(empty);
+                empty.classList.remove('hidden');
+                footer.classList.add('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            footer.classList.remove('hidden');
+
+            let subtotal = 0;
+            list.innerHTML = beanCart.map(item => {
+                subtotal += item.unitPrice * item.qty;
+                return `
+                    <div class="bg-beige p-4 rounded-2xl border border-ink/15 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h4 class="font-serif text-xl font-bold text-ink truncate">${item.name}</h4>
+                            <p class="text-xs text-ink-soft">${item.size} · ${item.grind}</p>
+                            <p class="text-xs font-bold text-mint-forest mt-1">$${(item.unitPrice * item.qty).toFixed(2)} USD</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-beige-cream px-2.5 py-1 rounded-full border border-ink/15">
+                            <button onclick="changeBeanQty('${item.key}', -1)" class="w-6 h-6 flex items-center justify-center text-ink hover:text-mint-forest" aria-label="Restar">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeBeanQty('${item.key}', 1)" class="w-6 h-6 flex items-center justify-center text-ink hover:text-mint-forest" aria-label="Sumar">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-subtotal-usd').textContent = `$${subtotal.toFixed(2)} USD`;
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const isHidden = drawer.classList.contains('translate-x-full');
+
+            if (isHidden) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function setDeliveryType(type) {
+            deliveryType = type;
+            document.getElementById('cart-delivery-label').textContent = type;
+            const btnEnvio = document.getElementById('del-envio');
+            const btnSede = document.getElementById('del-sede');
+            if (type === 'Envío Nacional') {
+                btnEnvio.classList.add('bg-ink', 'text-beige-cream');
+                btnEnvio.classList.remove('text-ink-soft');
+                btnSede.classList.remove('bg-ink', 'text-beige-cream');
+                btnSede.classList.add('text-ink-soft');
+            } else {
+                btnSede.classList.add('bg-ink', 'text-beige-cream');
+                btnSede.classList.remove('text-ink-soft');
+                btnEnvio.classList.remove('bg-ink', 'text-beige-cream');
+                btnEnvio.classList.add('text-ink-soft');
+            }
+        }
+
+        function completeBeanOrder() {
+            const code = `#OOK-${Math.floor(100 + Math.random() * 900)}`;
+            document.getElementById('bean-order-code').textContent = `${code} (${deliveryType})`;
+            document.getElementById('cart-items-list').innerHTML = '';
+            document.getElementById('cart-summary-footer').classList.add('hidden');
+            document.getElementById('cart-order-success').classList.remove('hidden');
+
+            beanCart = [];
+            document.getElementById('cart-count').textContent = '0';
+            document.getElementById('shop-cart-counter').textContent = '0';
+            lucide.createIcons();
+        }
+
+        function resetCartView() {
+            updateCartUI();
+            toggleCart();
+        }
+
+        // 3. RESERVA DE MÉTODOS (LÍMITE GLOBAL 50 TAZAS/DÍA Y MÁX. 2 POR PERSONA)
+        function preselectMethod(methodName) {
+            const select = document.getElementById('mb-method');
+            select.value = methodName;
+            updateMethodTotal();
+            document.getElementById('reserva-metodos-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function updateMethodTotal() {
+            const methodSelect = document.getElementById('mb-method');
+            const selectedOption = methodSelect.options[methodSelect.selectedIndex];
+            const price = parseFloat(selectedOption.dataset.price || 5);
+            const cups = parseInt(document.getElementById('mb-cups').value, 10) || 1;
+            const total = price * cups;
+            document.getElementById('mb-total-price').textContent = `$${total.toFixed(2)} USD`;
+        }
+
+        function handleMethodBooking(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('mb-feedback');
+            const name = document.getElementById('mb-name').value.trim();
+            const branch = document.getElementById('mb-branch').value;
+            const date = document.getElementById('mb-date').value;
+            const time = document.getElementById('mb-time').value;
+            const methodSelect = document.getElementById('mb-method');
+            const method = methodSelect.value;
+            const unitPrice = parseFloat(methodSelect.options[methodSelect.selectedIndex].dataset.price);
+            const cups = parseInt(document.getElementById('mb-cups').value, 10);
+
+            // Validación estricta: máximo 2 tazas por persona
+            if (cups < 1 || cups > 2) {
+                feedback.className = 'mt-5 p-4 rounded-2xl border bg-red-100 border-red-300 text-red-900 text-xs sm:text-sm animate-fade-up';
+                feedback.innerHTML = '<strong>Límite excedido:</strong> Solo se permite reservar un máximo de 2 tazas por persona.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            // Validación estricta: cupo global diario de 50 tazas
+            if (remainingDailyCups <= 0 || cups > remainingDailyCups) {
+                feedback.className = 'mt-5 p-4 rounded-2xl border bg-amber-100 border-amber-300 text-amber-900 text-xs sm:text-sm animate-fade-up';
+                feedback.innerHTML = `<strong>Cupo diario alcanzado:</strong> Solo quedan ${remainingDailyCups} taza(s) disponibles hoy dentro del límite diario de 50 tazas.`;
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            // Descontar del límite diario de 50 tazas
+            remainingDailyCups -= cups;
+            document.getElementById('daily-cups-remaining').textContent = remainingDailyCups;
+            document.getElementById('daily-cups-bar').style.width = `${(remainingDailyCups / 50) * 100}%`;
+
+            if (remainingDailyCups === 0) {
+                const btn = document.getElementById('mb-submit-btn');
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.textContent = 'Cupo diario de 50 tazas completo';
+            }
+
+            const total = (unitPrice * cups).toFixed(2);
+            const code = `MTD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            feedback.className = 'mt-5 p-5 rounded-2xl border bg-mint-light border-ink/20 text-ink text-xs sm:text-sm animate-fade-up';
+            feedback.innerHTML = `
+                <p class="font-serif text-xl font-bold text-ink">¡Ookini, ${name}! Reserva confirmada (${code})</p>
+                <p class="mt-1 text-ink-soft">
+                    <strong>${cups} taza(s) de ${method}</strong> en sede <strong>${branch}</strong> para el <strong>${date} a las ${time}</strong>. Total en barra: <strong>$${total} USD</strong>.
+                </p>
+            `;
+            feedback.classList.remove('hidden');
+            showToast(`Reserva ${code} confirmada`);
+        }
+
+        // 4. CATA SEMANAL DE LOS JUEVES (MÁXIMO 8 PERSONAS · $25 USD/PERSONA)
+        function handleTastingBooking(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('tf-feedback');
+            const name = document.getElementById('tf-name').value.trim();
+            const branch = document.getElementById('tf-branch').value;
+            const guests = parseInt(document.getElementById('tf-guests').value, 10);
+
+            if (remainingThursdaySpots <= 0 || guests > remainingThursdaySpots) {
+                feedback.className = 'mt-4 p-3.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs animate-fade-up';
+                feedback.innerHTML = `Solo quedan <strong>${remainingThursdaySpots} cupo(s)</strong> disponibles de los 8 de este jueves.`;
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            remainingThursdaySpots -= guests;
+            document.getElementById('tasting-spots-left').textContent = remainingThursdaySpots;
+
+            if (remainingThursdaySpots === 0) {
+                const btn = document.getElementById('tf-submit-btn');
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.textContent = 'Cupos agotados (8/8)';
+            }
+
+            const total = guests * 25;
+            feedback.className = 'mt-4 p-4 rounded-xl bg-mint-light border border-ink/20 text-ink text-xs animate-fade-up';
+            feedback.innerHTML = `
+                <strong>¡Lugar reservado, ${name}!</strong> ${guests} cupo(s) para la Cata del Jueves en <strong>${branch}</strong> (Total: <strong>$${total} USD</strong>).
+            `;
+            feedback.classList.remove('hidden');
+            e.target.reset();
+            showToast('Cupo de Cata del Jueves reservado');
+        }
+
+        // Utilidades UI
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBeansCatalog();
+            const dateInput = document.getElementById('mb-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+        });
+    </script>
+</body>
+</html>

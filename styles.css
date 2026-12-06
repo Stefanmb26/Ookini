@@ -1,0 +1,58 @@
+body {
+    background-color: #25310D;
+    font-family: The Nautigal, sans-serif;
+    color:  #918868;  
+}
+h1 {
+    color: #88923A;
+    font-size: 2.5rem;
+}
+header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #1a1a1a;
+}
+nav a {
+    color: #B73B3B;
+}
+main {
+    padding: 3rem 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+.metodo-titulo {
+    font-size: 1.1 rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: #C7D273;
+}
+.precio {
+    color: #C7D273;
+    font-weight: bold;
+}
+footer {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid #1a1a1a;
+    text-align: center;
+    color: orange;
+}
+#reservas {
+    align-items: center;
+    gap: 0.75rem;
+}
+#tazas-disponibles {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color:#5b9b8e;
+}
+#boton-reservar {
+    display: block;
+    margin-top: 1rem;
+    padding: 0.5rem 1.25rem;
+    background-color: #5b9b8e;
+    color: white;
+    border: none;
+    font-family: Georgia, serif;    
+    font-size: 1rem;
+    cursor: pointer;
+}
