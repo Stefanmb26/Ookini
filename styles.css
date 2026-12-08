@@ -4,13 +4,16 @@ body {
     color:  #918868;  
 }
 h1 {
-    color: #88923A;
+    color: #e2e3d8;
     font-size: 2.5rem;
 }
 header {
     padding: 1.5rem 2rem;
     background-color: #91a25e;
-    border-bottom: 1px solid #a22e2e;
+    border-bottom: 1px solid #f4f5ef;
+    h2 {
+        color: #e2e3d8;    
+    }
 }
 nav a {
     color: #B73B3B;
@@ -19,6 +22,9 @@ main {
     padding: 3rem 2rem;
     max-width: 1300px;
     margin: 0 auto;
+    h2 {
+        color: #C7D273;
+    }
 }
 .metodo-titulo {
     font-size: 1.1 rem;
